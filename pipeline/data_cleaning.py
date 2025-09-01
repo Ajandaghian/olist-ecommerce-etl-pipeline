@@ -11,6 +11,7 @@ from .data_processors.base_cleaner import BaseDataCleaner
 from .data_processors.orders_table_cleaner import OrdersCleaner
 from .data_processors.customers_table_cleaner import CustomersCleaner
 from .data_processors.products_table_cleaner import ProductsCleaner
+from .data_processors.geolocation_table_cleaner import GeolocationCleaner
 
 logger = get_logger(__name__)
 
@@ -19,7 +20,7 @@ class DataCleaningFactory:
 
     cleaner_map: Dict[str, Type[BaseDataCleaner]] = {
         config['CUSTOMERS_TABLE']: CustomersCleaner,
-        config['GEOLOCATION_TABLE']: BaseDataCleaner,
+        config['GEOLOCATION_TABLE']: GeolocationCleaner,
 
         config['ORDERS_TABLE']: OrdersCleaner,
         config['ORDER_ITEMS_TABLE']: BaseDataCleaner,
